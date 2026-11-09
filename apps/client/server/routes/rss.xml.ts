@@ -60,6 +60,7 @@ export default defineEventHandler(async (event) => {
 
     setResponseHeader(event, 'content-type', 'application/rss+xml; charset=utf-8')
     setResponseHeader(event, 'cache-control', 'public, max-age=600')
+    setResponseHeader(event, 'X-Robots-Tag', 'noindex, follow')
 
     return rssContent
   } catch {

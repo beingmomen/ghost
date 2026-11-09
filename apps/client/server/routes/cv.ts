@@ -10,11 +10,14 @@ export default defineEventHandler(async (event) => {
   let resumeUrl = '/contact'
 
   try {
-    const body = await $fetch(`${baseURL}/infos`, { signal: AbortSignal.timeout(10000) })
+    const body = await $fetch<{ data?: Array<{ resumeUrl?: string }> }>(`${baseURL}/infos`, {
+      signal: AbortSignal.timeout(10000)
+    })
     resumeUrl = body?.data?.[0]?.resumeUrl || resumeUrl
   } catch {
     // network/timeout/non-2xx failure — keep the /contact fallback
   }
 
+  setResponseHeader(event, 'X-Robots-Tag', 'noindex, nofollow')
   return sendRedirect(event, resumeUrl, 302)
 })

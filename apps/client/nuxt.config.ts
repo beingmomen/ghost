@@ -101,8 +101,11 @@ export default defineNuxtConfig({
     '/sdlc-ar': { prerender: true },
     '/adr': { prerender: true },
     '/adr/global-data': { prerender: true },
+    '/adr/monorepo-deployment': { prerender: true },
     '/adr/multi-mode-system': { prerender: true },
     '/adr/multi-tenant': { prerender: true },
+    '/projects/tarabot': { prerender: true },
+    '/projects/warraq': { prerender: true },
     '/contact': { prerender: true }
     // /testimonial fetches /landing at request time → stays SSR (the global default)
   },
@@ -198,7 +201,7 @@ export default defineNuxtConfig({
       {
         userAgent: ['*'],
         allow: ['/'],
-        disallow: ['/admin/']
+        disallow: ['/admin/', '/cv']
       }
     ]
   },
@@ -232,7 +235,8 @@ export default defineNuxtConfig({
   },
 
   sitemap: {
-    sources: ['/api/__sitemap__/urls']
+    sources: ['/api/__sitemap__/urls'],
+    exclude: ['/cv', '/rss.xml']
   },
 
   socialShare: {
