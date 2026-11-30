@@ -62,6 +62,11 @@ async function saveEdit() {
       >
         {{ typeMeta.label }}
       </UBadge>
+      <ModulesRoadmapAgentBadge
+        v-if="task.addedBy === 'agent'"
+        :busy="busy"
+        @clear="roadmap.updateTask(task.id, { addedBy: null })"
+      />
     </template>
 
     <!-- Edit mode -->

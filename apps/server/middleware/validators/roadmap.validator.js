@@ -4,6 +4,11 @@ const MILESTONE_LEVELS = ['mid', 'mid_advanced', 'senior'];
 const TASK_TYPES = ['learn', 'practice', 'explain'];
 const LEVELS = ['junior_mid', 'mid', 'mid_advanced', 'senior'];
 
+const addedByRule = body('addedBy')
+  .optional()
+  .custom(addedBy => addedBy === 'agent' || addedBy === null)
+  .withMessage('addedBy must be agent or null.');
+
 const orderedIdsRule = body('orderedIds')
   .isArray({ min: 1 })
   .withMessage('orderedIds must be a non-empty array.')
@@ -84,7 +89,8 @@ exports.createWeekRules = [
     .optional({ nullable: true })
     .trim()
     .isLength({ max: 300 })
-    .withMessage('Focus must be at most 300 characters.')
+    .withMessage('Focus must be at most 300 characters.'),
+  addedByRule
 ];
 
 exports.updateWeekRules = [
@@ -101,7 +107,8 @@ exports.updateWeekRules = [
   body('order')
     .optional()
     .isInt({ min: 0 })
-    .withMessage('Order must be a non-negative integer.')
+    .withMessage('Order must be a non-negative integer.'),
+  addedByRule
 ];
 
 // ─── Tasks ────────────────────────────────────────────────────────────────────
@@ -122,7 +129,8 @@ exports.createTaskRules = [
   body('type')
     .optional({ nullable: true })
     .isIn(TASK_TYPES)
-    .withMessage(`type must be one of: ${TASK_TYPES.join(', ')}.`)
+    .withMessage(`type must be one of: ${TASK_TYPES.join(', ')}.`),
+  addedByRule
 ];
 
 exports.updateTaskRules = [
@@ -139,7 +147,8 @@ exports.updateTaskRules = [
   body('order')
     .optional()
     .isInt({ min: 0 })
-    .withMessage('Order must be a non-negative integer.')
+    .withMessage('Order must be a non-negative integer.'),
+  addedByRule
 ];
 
 // ─── Settings ─────────────────────────────────────────────────────────────────

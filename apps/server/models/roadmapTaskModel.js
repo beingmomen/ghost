@@ -26,6 +26,11 @@ const schema = new mongoose.Schema(
       type: Date,
       default: null
     },
+    addedBy: {
+      type: String,
+      enum: ['agent'],
+      default: null
+    },
     order: {
       type: Number,
       default: 0

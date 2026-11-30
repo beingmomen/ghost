@@ -8,6 +8,7 @@ const props = defineProps({
 const roadmap = inject('roadmap');
 
 const newTaskText = ref('');
+const busy = computed(() => roadmap.busyId.value === props.week.id);
 const addBusy = computed(
   () => roadmap.busyId.value === `new-task-${props.week.id}`
 );
@@ -29,6 +30,11 @@ async function addTask() {
         <span v-if="week.focus" class="text-sm text-muted"> — {{ week.focus }}</span>
       </div>
       <div class="flex shrink-0 items-center gap-0.5">
+        <ModulesRoadmapAgentBadge
+          v-if="week.addedBy === 'agent'"
+          :busy="busy"
+          @clear="roadmap.updateWeek(week.id, { addedBy: null })"
+        />
         <UButton
           icon="i-lucide-chevron-up"
           color="neutral"

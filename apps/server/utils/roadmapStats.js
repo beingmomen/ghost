@@ -64,13 +64,15 @@ const buildRoadmap = ({ phases, weeks, tasks, settings }) => {
         title: week.title,
         focus: week.focus,
         order: week.order,
+        addedBy: week.addedBy ?? null,
         tasks: weekTasks.map(t => ({
           id: t._id,
           text: t.text,
           type: t.type,
           done: t.done,
           doneAt: t.doneAt,
-          order: t.order
+          order: t.order,
+          addedBy: t.addedBy ?? null
         }))
       };
     });

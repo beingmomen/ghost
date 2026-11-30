@@ -18,6 +18,11 @@ const schema = new mongoose.Schema(
       trim: true,
       default: null
     },
+    addedBy: {
+      type: String,
+      enum: ['agent'],
+      default: null
+    },
     order: {
       type: Number,
       default: 0

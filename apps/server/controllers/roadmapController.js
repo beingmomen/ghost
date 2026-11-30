@@ -121,7 +121,7 @@ exports.reorderPhases = reorder(Phase);
 // ─── Weeks ──────────────────────────────────────────────────────────────────
 
 exports.createWeek = catchAsync(async (req, res, next) => {
-  const { phaseId, title, focus } = req.body;
+  const { phaseId, title, focus, addedBy } = req.body;
 
   const phase = await Phase.findById(phaseId).select('_id').lean();
   if (!phase) return next(new AppError('No phase found with that ID', 404));
@@ -132,7 +132,7 @@ exports.createWeek = catchAsync(async (req, res, next) => {
     .lean();
   const order = last ? last.order + 1 : 0;
 
-  const week = await Week.create({ phaseId, title, focus, order });
+  const week = await Week.create({ phaseId, title, focus, order, addedBy });
 
   res.status(201).json({
     status: 'success',
@@ -174,7 +174,7 @@ exports.reorderWeeks = reorder(Week);
 // ─── Tasks ────────────────────────────────────────────────────────────────────
 
 exports.createTask = catchAsync(async (req, res, next) => {
-  const { weekId, text, type } = req.body;
+  const { weekId, text, type, addedBy } = req.body;
 
   const week = await Week.findById(weekId).select('_id').lean();
   if (!week) return next(new AppError('No week found with that ID', 404));
@@ -185,7 +185,7 @@ exports.createTask = catchAsync(async (req, res, next) => {
     .lean();
   const order = last ? last.order + 1 : 0;
 
-  const task = await Task.create({ weekId, text, type, order });
+  const task = await Task.create({ weekId, text, type, order, addedBy });
 
   res.status(201).json({
     status: 'success',
