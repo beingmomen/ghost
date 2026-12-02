@@ -1,4 +1,9 @@
 <script setup>
+import { TASK_TYPE_OPTIONS } from '~/composables/modules/roadmap/meta';
+
+// Quick-add always saves a type; «بدون» stays available in the task's edit mode.
+const NEW_TASK_TYPE_OPTIONS = TASK_TYPE_OPTIONS.filter((o) => o.value !== null);
+
 const props = defineProps({
   week: { type: Object, required: true },
   weeks: { type: Array, required: true },
@@ -8,6 +13,7 @@ const props = defineProps({
 const roadmap = inject('roadmap');
 
 const newTaskText = ref('');
+const newTaskType = ref('learn');
 const busy = computed(() => roadmap.busyId.value === props.week.id);
 const addBusy = computed(
   () => roadmap.busyId.value === `new-task-${props.week.id}`
@@ -16,7 +22,7 @@ const addBusy = computed(
 async function addTask() {
   const text = newTaskText.value.trim();
   if (!text) return;
-  await roadmap.createTask(props.week.id, { text });
+  await roadmap.createTask(props.week.id, { text, type: newTaskType.value });
   newTaskText.value = '';
 }
 </script>
@@ -89,6 +95,15 @@ async function addTask() {
         size="sm"
         class="flex-1"
         @keyup.enter="addTask"
+      />
+      <USelect
+        v-model="newTaskType"
+        :items="NEW_TASK_TYPE_OPTIONS"
+        value-key="value"
+        label-key="label"
+        size="sm"
+        class="w-28"
+        aria-label="نوع المهمة"
       />
       <UButton
         icon="i-lucide-plus"
